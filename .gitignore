@@ -1,0 +1,21 @@
+# Build outputs
+bridge/dist/
+bridge/build/
+bridge/*.spec
+*.exe
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Keep required runtime binaries in freetrack/
+!bridge/freetrack/TrackIR.exe
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
