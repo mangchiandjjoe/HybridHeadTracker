@@ -79,6 +79,8 @@ Combines a **Seeed Studio XIAO nRF52840 Sense** (100 Hz ultra-low-latency rotati
 
 ## Hardware Setup (XIAO nRF52840 Sense)
 
+![XIAO nRF52840 Sense Wiring Diagram](docs/wiring-diagram.svg)
+
 | Component | Connection | Notes |
 | :--- | :--- | :--- |
 | **3.7V LiPo Battery** (150–300 mAh) | Bottom `BAT+` / `BAT-` pads | Protected (PCM) battery recommended |

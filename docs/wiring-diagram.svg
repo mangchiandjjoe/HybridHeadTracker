@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="920" height="520" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="lipoGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="50%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="pcbGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="usbGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="920" height="520" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Title -->
+  <text x="460" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">
+    XIAO nRF52840 Sense — Battery &amp; Button Wiring Diagram
+  </text>
+  <text x="460" y="66" text-anchor="middle" font-size="13" fill="#64748b">
+    HybridHeadTracker Hardware Setup (Underside View of XIAO Board)
+  </text>
+
+  <!-- ==================== 3.7V LiPo Battery ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="65" y="165" width="185" height="190" rx="12" fill="url(#lipoGrad)" stroke="#64748b" stroke-width="2"/>
+    <!-- Kapton protection tape strip on right/top edge -->
+    <rect x="225" y="165" width="25" height="190" rx="4" fill="#d97706" fill-opacity="0.72"/>
+    <text x="148" y="238" text-anchor="middle" font-size="18" font-weight="700" fill="#1e293b">3.7V LiPo</text>
+    <text x="148" y="262" text-anchor="middle" font-size="14" font-weight="600" fill="#334155">150–300 mAh</text>
+    <text x="148" y="286" text-anchor="middle" font-size="12" fill="#475569">(PCM Protected)</text>
+    <!-- Terminals -->
+    <circle cx="250" cy="215" r="5" fill="#dc2626"/>
+    <text x="218" y="220" text-anchor="end" font-size="15" font-weight="700" fill="#dc2626">+</text>
+    <circle cx="250" cy="305" r="5" fill="#0f172a"/>
+    <text x="218" y="310" text-anchor="end" font-size="15" font-weight="700" fill="#0f172a">−</text>
+  </g>
+
+  <!-- ==================== Power Switch (SPDT Slide) ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="305" y="120" width="90" height="52" rx="8" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+    <!-- Slide slot -->
+    <rect x="319" y="137" width="62" height="18" rx="4" fill="#0f172a"/>
+    <!-- Slider knob (ON position) -->
+    <rect x="351" y="134" width="26" height="24" rx="4" fill="#22c55e" stroke="#15803d" stroke-width="1.5"/>
+    <!-- Pins below -->
+    <rect x="322" y="172" width="6" height="12" fill="#cbd5e1"/>
+    <rect x="347" y="172" width="6" height="12" fill="#cbd5e1"/>
+    <rect x="372" y="172" width="6" height="12" fill="#cbd5e1"/>
+  </g>
+  <text x="350" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Power Switch</text>
+  <text x="350" y="114" text-anchor="middle" font-size="11" fill="#64748b">SPDT Slide (ON / OFF)</text>
+  <text x="307" y="198" text-anchor="middle" font-size="10" font-weight="600" fill="#64748b">COM</text>
+  <text x="361" y="198" text-anchor="middle" font-size="10" font-weight="700" fill="#16a34a">ON</text>
+  <text x="387" y="198" text-anchor="middle" font-size="10" fill="#94a3b8">NC</text>
+
+  <!-- ==================== XIAO nRF52840 Sense (Bottom View) ==================== -->
+  <g filter="url(#shadow)">
+    <!-- USB-C Connector (Top) -->
+    <rect x="498" y="112" width="84" height="32" rx="6" fill="url(#usbGrad)" stroke="#475569" stroke-width="2"/>
+    <text x="540" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">USB-C</text>
+
+    <!-- Main PCB -->
+    <rect x="462" y="136" width="156" height="248" rx="14" fill="url(#pcbGrad)" stroke="#334155" stroke-width="2.5"/>
+
+    <!-- Silkscreen label -->
+    <text x="540" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">XIAO nRF52840</text>
+    <text x="540" y="184" text-anchor="middle" font-size="11" font-weight="600" fill="#38bdf8">Sense (Bottom)</text>
+
+    <!-- Left side castellation pads (7 pins) -->
+    <g fill="#f59e0b" stroke="#b45309" stroke-width="1">
+      <rect x="454" y="192" width="18" height="14" rx="3"/>
+      <rect x="454" y="218" width="18" height="14" rx="3"/>
+      <rect x="454" y="244" width="18" height="14" rx="3"/>
+      <rect x="454" y="270" width="18" height="14" rx="3"/>
+      <rect x="454" y="296" width="18" height="14" rx="3"/>
+      <rect x="454" y="322" width="18" height="14" rx="3"/>
+      <rect x="454" y="348" width="18" height="14" rx="3"/>
+    </g>
+    <!-- Right side castellation pads (7 pins) -->
+    <g fill="#f59e0b" stroke="#b45309" stroke-width="1">
+      <rect x="608" y="192" width="18" height="14" rx="3"/>
+      <rect x="608" y="218" width="18" height="14" rx="3"/>
+      <rect x="608" y="244" width="18" height="14" rx="3"/>
+      <rect x="608" y="270" width="18" height="14" rx="3"/>
+      <rect x="608" y="296" width="18" height="14" rx="3"/>
+      <rect x="608" y="322" width="18" height="14" rx="3"/>
+      <rect x="608" y="348" width="18" height="14" rx="3"/>
+    </g>
+
+    <!-- Underside Pin Labels (D0 & GND highlighted on right side for easy button wiring) -->
+    <text x="602" y="203" text-anchor="end" font-size="11" font-weight="600" fill="#94a3b8">5V</text>
+    <text x="602" y="229" text-anchor="end" font-size="11" font-weight="700" fill="#e2e8f0">GND</text>
+    <text x="602" y="255" text-anchor="end" font-size="11" font-weight="600" fill="#94a3b8">3V3</text>
+
+    <text x="478" y="203" text-anchor="start" font-size="11" font-weight="700" fill="#38bdf8">D0</text>
+    <text x="478" y="229" text-anchor="start" font-size="11" font-weight="600" fill="#94a3b8">D1</text>
+    <text x="478" y="255" text-anchor="start" font-size="11" font-weight="600" fill="#94a3b8">D2</text>
+
+    <!-- Underside BAT+ and BAT- solder pads -->
+    <rect x="507" y="232" width="22" height="18" rx="4" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/>
+    <text x="535" y="246" text-anchor="start" font-size="11" font-weight="700" fill="#fca5a5">BAT+</text>
+
+    <rect x="507" y="296" width="22" height="18" rx="4" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/>
+    <text x="535" y="310" text-anchor="start" font-size="11" font-weight="700" fill="#cbd5e1">BAT−</text>
+
+    <!-- Highlight ring around underside charging pads -->
+    <rect x="500" y="222" width="72" height="102" rx="8" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="540" y="343" text-anchor="middle" font-size="10" fill="#94a3b8">Charging Pads</text>
+    <text x="540" y="357" text-anchor="middle" font-size="9.5" fill="#64748b">(BQ25101 built-in)</text>
+  </g>
+
+  <!-- ==================== Tactile Recenter Button ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="720" y="218" width="90" height="84" rx="10" fill="#475569" stroke="#1e293b" stroke-width="2"/>
+    <circle cx="765" cy="260" r="24" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+    <circle cx="765" cy="260" r="15" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+    <!-- Button legs -->
+    <rect x="708" y="232" width="12" height="8" rx="2" fill="#cbd5e1"/>
+    <rect x="708" y="280" width="12" height="8" rx="2" fill="#cbd5e1"/>
+  </g>
+  <text x="765" y="192" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Recenter Button</text>
+  <text x="765" y="207" text-anchor="middle" font-size="11" fill="#64748b">Tactile Switch (D0 ↔ GND)</text>
+  <text x="765" y="324" text-anchor="middle" font-size="11" fill="#475569">Short press: Recenter</text>
+  <text x="765" y="340" text-anchor="middle" font-size="11" fill="#475569">Hold 2s: Gyro calibrate</text>
+
+  <!-- ==================== Wires ==================== -->
+  <!-- Red wire: Battery (+) -> Switch COM -->
+  <path d="M 250 215 L 285 215 L 285 184 L 325 184" fill="none" stroke="#dc2626" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Red wire: Switch ON -> XIAO BAT+ pad -->
+  <path d="M 350 184 L 350 215 L 420 215 L 420 241 L 518 241" fill="none" stroke="#dc2626" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="518" cy="241" r="4" fill="#dc2626" stroke="#fff" stroke-width="1"/>
+
+  <!-- Black wire: Battery (-) -> XIAO BAT- pad -->
+  <path d="M 250 305 L 518 305" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="518" cy="305" r="4" fill="#0f172a" stroke="#fff" stroke-width="1"/>
+
+  <!-- Blue wire: XIAO D0 (left edge) routed cleanly under board -> Recenter Button bottom leg -->
+  <path d="M 454 199 L 434 199 L 434 405 L 685 405 L 685 284 L 708 284" fill="none" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="462" cy="199" r="3.5" fill="#0284c7" stroke="#fff" stroke-width="1"/>
+
+  <!-- Dark gray wire: XIAO GND -> Recenter Button top leg -->
+  <path d="M 626 225 L 675 225 L 675 236 L 708 236" fill="none" stroke="#334155" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="618" cy="225" r="3.5" fill="#334155" stroke="#fff" stroke-width="1"/>
+
+  <!-- ==================== Bottom Info Banner ==================== -->
+  <rect x="65" y="438" width="790" height="54" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="460" y="461" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">
+    Important: Keep the Power Switch ON when charging via USB-C or playing while charging.
+  </text>
+  <text x="460" y="480" text-anchor="middle" font-size="11.2" fill="#78350f">
+    Onboard charging current: 50 mA default (ENABLE_100MA_CHARGE = 0) or 100 mA fast charge (ENABLE_100MA_CHARGE = 1 for &gt;= 150 mAh LiPo).
+  </text>
+</svg>
