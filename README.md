@@ -60,6 +60,23 @@ Combines a **Seeed Studio XIAO nRF52840 Sense** (100 Hz ultra-low-latency rotati
 
 ---
 
+## Webcam vs. XIAO (BLE / USB) vs. Hybrid Comparison
+
+| Feature | Webcam Only (MediaPipe 478) | XIAO Sense Only (BLE / USB) | Hybrid Mode *(Recommended)* |
+| :--- | :--- | :--- | :--- |
+| **Latency** | `~40–80 ms` (exposure + inference) | **`~10–15 ms` (100 Hz)** | **`~10–15 ms` rotation** + smooth `X, Y, Z` |
+| **Fast Head Turns (Dogfights)** | Slight lag or edge loss | **Crisp and rock-solid** | **Crisp and rock-solid** |
+| **Low Light / Obstructions** | Sensitive to lighting or hands | **Works in complete darkness** | Rotation stays locked; `X, Y, Z` holds smoothly |
+| **Yaw Drift** | **None (0°)** | Slow 6-axis drift over time | **Auto-corrected by webcam** |
+| **Translation (`X, Y, Z`)** | **Full 6DoF** | Not available (3DoF rotation only) | **Full 6DoF** |
+| **CPU Usage** | `~3–8%` continuous | **~0.1%** | `~3–8%` |
+| **Hardware on Headset** | **None required** | Compact clip + battery | Compact clip + battery |
+
+- **Best quality (closest to TrackIR 5)**: Use **Hybrid Mode** — XIAO handles ultra-low-latency `Yaw / Pitch / Roll` while the webcam provides `X / Y / Z` translation and gently cancels long-term Yaw drift.
+- **Zero-hardware convenience**: Use **Webcam Only** — ideal for well-lit setups, general aviation, and airline flying (MSFS 2020/2024, X-Plane) before building the XIAO hardware.
+
+---
+
 ## Hardware Setup (XIAO nRF52840 Sense)
 
 | Component | Connection | Notes |
