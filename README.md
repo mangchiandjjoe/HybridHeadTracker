@@ -50,7 +50,8 @@ Combines a **Seeed Studio XIAO nRF52840 Sense** (100 Hz ultra-low-latency rotati
     ├── freetrack_output.py    # Direct TrackIR / FreeTrack shared memory writer
     ├── config_store.py        # Persistent JSON config (%APPDATA%\HybridHeadTracker\config.json)
     ├── icons.py               # Dynamic status tray icon & 3-state LED indicator
-    ├── i18n.py                # 6-language translation table (en, ko, ja, zh, fr, de)
+    ├── i18n.py                # Dynamic JSON locale loader
+    ├── locales/               # Translation resource files (en, ko, ja, zh, fr, de)
     ├── models/                # Bundled MediaPipe face_landmarker.task model
     ├── freetrack/             # Open-source FreeTrack/NPClient shims & supported games CSV
     ├── requirements.txt       # Python dependencies
@@ -110,6 +111,14 @@ Run [build_exe.bat](bridge/build_exe.bat) to generate `bridge\dist\HybridHeadTra
 3. Leave **Output Mode** on **Direct Game (DCS/IL-2/FS2024) + UDP** (no OpenTrack needed), or switch to UDP-only if you prefer OpenTrack.
 4. Bind a keyboard key or joystick/HOTAS button under **Options & Recenter Hotkey**, look straight ahead, and press **Recenter**.
 5. Launch DCS / IL-2 / MSFS 2024 — the app LED turns **Green**, displays the game's icon, and automatically loads/saves that game's dedicated curve profile.
+
+---
+
+## Adding a New Language
+
+1. Copy [bridge/locales/en.json](bridge/locales/en.json) to a new file (for example, `es.json`).
+2. Update `"_meta"` (`"code": "es"`, `"name": "Español"`) and translate the values.
+3. Place it in `bridge/locales/` (when running from source) or inside a `locales/` folder right next to `HybridHeadTracker.exe` — it will automatically appear in the **Language** dropdown on next launch with no code changes required.
 
 ---
 
