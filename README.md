@@ -116,9 +116,28 @@ Run [build_exe.bat](bridge/build_exe.bat) to generate `bridge\dist\HybridHeadTra
 
 ## Adding a New Language
 
-1. Copy [bridge/locales/en.json](bridge/locales/en.json) to a new file (for example, `es.json`).
-2. Update `"_meta"` (`"code": "es"`, `"name": "Español"`) and translate the values.
-3. Place it in `bridge/locales/` (when running from source) or inside a `locales/` folder right next to `HybridHeadTracker.exe` — it will automatically appear in the **Language** dropdown on next launch with no code changes required.
+The 6 default languages (`en`, `ko`, `ja`, `zh`, `fr`, `de`) are **bundled inside `HybridHeadTracker.exe` by default** — no external `locales/` folder is required to use them.
+
+To add a new language (or override existing translations) without rebuilding the executable:
+
+1. Copy [bridge/locales/en.json](bridge/locales/en.json) to a new file named with its language code (for example, `es.json`).
+2. Update the `"_meta"` block and translate the string values (keep placeholders such as `{app}`, `{val}`, `{idx}`, and `{status}` intact):
+   ```json
+   {
+     "_meta": {
+       "code": "es",
+       "name": "Español"
+     },
+     "tab_monitor": "Monitor && Conexión",
+     "tab_curves": "Curvas"
+   }
+   ```
+3. Place the file in a `locales/` folder:
+   - **Packaged `.exe`**: `<folder containing HybridHeadTracker.exe>\locales\es.json`
+   - **Running from source**: `bridge/locales/es.json`
+4. Restart `HybridHeadTracker`. The new language appears automatically in the **Language** dropdown under **Options & Recenter Hotkey**.
+
+> **Tip:** Placing a modified copy of a built-in file (for example, `locales/ko.json`) next to `HybridHeadTracker.exe` automatically overrides only the keys defined in that file while falling back to the built-in strings for any omitted keys.
 
 ---
 
