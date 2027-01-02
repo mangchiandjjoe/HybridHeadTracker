@@ -1,7 +1,9 @@
 """FaceTrackNoIR-style 6DoF asymmetric response curves with joined Left/Right and Up/Down editors."""
 
 import copy
+import sys
 import threading
+from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 from PySide6.QtCore import QPointF, QRectF, Qt, Signal
@@ -37,8 +39,8 @@ def default_curves_dict() -> Dict[str, dict]:
             "max_out": 180.0,
             "invert": False,
             "enabled": True,
-            "neg_points": [[0.0, 0.0], [3.0, 0.0], [10.0, 10.0], [20.0, 55.0], [32.0, 130.0], [42.0, 180.0]],
-            "pos_points": [[0.0, 0.0], [3.0, 0.0], [10.0, 10.0], [20.0, 55.0], [32.0, 130.0], [42.0, 180.0]],
+            "neg_points": [[0.0, 0.0], [2.0, 0.0], [10.0, 10.0], [20.0, 55.0], [32.0, 130.0], [42.0, 180.0]],
+            "pos_points": [[0.0, 0.0], [2.0, 0.0], [10.0, 10.0], [20.0, 55.0], [32.0, 130.0], [42.0, 180.0]],
         },
         "pitch": {
             "max_in": 45.0,
@@ -47,40 +49,40 @@ def default_curves_dict() -> Dict[str, dict]:
             "pos_max_out": 180.0,  # Pitch Up up to 180 deg
             "invert": False,
             "enabled": True,
-            "pos_points": [[0.0, 0.0], [3.0, 0.0], [9.0, 10.0], [18.0, 65.0], [28.0, 135.0], [35.0, 180.0]],
-            "neg_points": [[0.0, 0.0], [3.0, 0.0], [10.0, 10.0], [22.0, 48.0], [36.0, 90.0]],
+            "pos_points": [[0.0, 0.0], [2.0, 0.0], [9.0, 10.0], [18.0, 65.0], [28.0, 135.0], [35.0, 180.0]],
+            "neg_points": [[0.0, 0.0], [2.0, 0.0], [10.0, 10.0], [22.0, 48.0], [36.0, 90.0]],
         },
         "roll": {
             "max_in": 45.0,
             "max_out": 90.0,
             "invert": False,
             "enabled": True,
-            "neg_points": [[0.0, 0.0], [5.0, 0.0], [15.0, 8.0], [30.0, 35.0], [45.0, 60.0]],
-            "pos_points": [[0.0, 0.0], [5.0, 0.0], [15.0, 8.0], [30.0, 35.0], [45.0, 60.0]],
+            "neg_points": [[0.0, 0.0], [2.0, 0.0], [15.0, 8.0], [30.0, 35.0], [45.0, 60.0]],
+            "pos_points": [[0.0, 0.0], [2.0, 0.0], [15.0, 8.0], [30.0, 35.0], [45.0, 60.0]],
         },
         "x": {
             "max_in": 25.0,
             "max_out": 50.0,
             "invert": False,
             "enabled": True,
-            "neg_points": [[0.0, 0.0], [2.5, 0.0], [8.0, 6.0], [16.0, 24.0], [25.0, 45.0]],
-            "pos_points": [[0.0, 0.0], [2.5, 0.0], [8.0, 6.0], [16.0, 24.0], [25.0, 45.0]],
+            "neg_points": [[0.0, 0.0], [2.0, 0.0], [8.0, 6.0], [16.0, 24.0], [25.0, 45.0]],
+            "pos_points": [[0.0, 0.0], [2.0, 0.0], [8.0, 6.0], [16.0, 24.0], [25.0, 45.0]],
         },
         "y": {
             "max_in": 20.0,
             "max_out": 40.0,
             "invert": False,
             "enabled": True,
-            "pos_points": [[0.0, 0.0], [2.5, 0.0], [7.0, 5.0], [14.0, 20.0], [20.0, 36.0]],
-            "neg_points": [[0.0, 0.0], [2.5, 0.0], [7.0, 5.0], [14.0, 20.0], [20.0, 36.0]],
+            "pos_points": [[0.0, 0.0], [2.0, 0.0], [7.0, 5.0], [14.0, 20.0], [20.0, 36.0]],
+            "neg_points": [[0.0, 0.0], [2.0, 0.0], [7.0, 5.0], [14.0, 20.0], [20.0, 36.0]],
         },
         "z": {
             "max_in": 25.0,
             "max_out": 50.0,
             "invert": False,
             "enabled": True,
-            "neg_points": [[0.0, 0.0], [2.5, 0.0], [8.0, 6.0], [16.0, 24.0], [25.0, 45.0]],
-            "pos_points": [[0.0, 0.0], [2.5, 0.0], [8.0, 6.0], [16.0, 24.0], [25.0, 45.0]],
+            "neg_points": [[0.0, 0.0], [2.0, 0.0], [8.0, 6.0], [16.0, 24.0], [25.0, 45.0]],
+            "pos_points": [[0.0, 0.0], [2.0, 0.0], [8.0, 6.0], [16.0, 24.0], [25.0, 45.0]],
         },
     }
 
@@ -662,6 +664,53 @@ COMMON_GAME_PRESETS = [
 ]
 
 
+def load_all_supported_apps() -> List[str]:
+    """Load all connectable app names from the bundled FreeTrack CSV plus common sim presets."""
+    seen = {DEFAULT_PROFILE_NAME.lower()}
+    ordered: List[str] = [DEFAULT_PROFILE_NAME]
+
+    # Put common flight simulators right after Default for quick access
+    for name in COMMON_GAME_PRESETS:
+        key = name.lower()
+        if key not in seen:
+            seen.add(key)
+            ordered.append(name)
+
+    # Locate facetracknoir supported games.csv (works both from source and PyInstaller --onefile)
+    candidates: List[Path] = []
+    if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
+        candidates.append(Path(sys._MEIPASS) / "freetrack" / "facetracknoir supported games.csv")
+    candidates.append(Path(__file__).resolve().parent / "freetrack" / "facetracknoir supported games.csv")
+
+    csv_names: List[str] = []
+    for csv_path in candidates:
+        if not csv_path.exists():
+            continue
+        try:
+            with csv_path.open("r", encoding="utf-8", errors="ignore") as f:
+                for line in f:
+                    parts = line.rstrip("\r\n").split(";")
+                    if len(parts) != 8:
+                        continue
+                    # Skip header row
+                    if parts[0].strip().lower() == "no":
+                        continue
+                    name = parts[1].strip()
+                    if not name:
+                        continue
+                    key = name.lower()
+                    if key not in seen:
+                        seen.add(key)
+                        csv_names.append(name)
+            break
+        except OSError:
+            continue
+
+    csv_names.sort(key=lambda s: s.lower())
+    ordered.extend(csv_names)
+    return ordered
+
+
 class CurvesTabWidget(QWidget):
     """FaceTrackNoIR-style Curves tab with per-app curve profiles, auto-switching, and joined dual curves."""
 
@@ -691,6 +740,7 @@ class CurvesTabWidget(QWidget):
             self._profiles[DEFAULT_PROFILE_NAME] = copy.deepcopy(self.mapper.to_dict())
 
         self._active_profile = active_profile if active_profile in self._profiles else DEFAULT_PROFILE_NAME
+        self._running_app = ""
         self.mapper.load_dict(self._profiles[self._active_profile])
 
         # Per-app profile bindings: {app_keyword: profile_name}
@@ -731,6 +781,11 @@ class CurvesTabWidget(QWidget):
 
         prof_bar.addStretch(1)
 
+        self.btn_revert_default = QPushButton(tr("btn_revert_default"))
+        self.btn_revert_default.setToolTip(tr("btn_revert_default_tip"))
+        self.btn_revert_default.clicked.connect(self._on_revert_to_user_default)
+        prof_bar.addWidget(self.btn_revert_default)
+
         self.btn_reset_all = QPushButton(tr("btn_reset_cur"))
         self.btn_reset_all.clicked.connect(self._on_reset_all)
         prof_bar.addWidget(self.btn_reset_all)
@@ -746,10 +801,11 @@ class CurvesTabWidget(QWidget):
         self.lbl_target_app = QLabel(tr("lbl_target_app"))
         game_bar.addWidget(self.lbl_target_app)
         self.cmb_game_key = QComboBox()
-        self.cmb_game_key.setEditable(True)
-        self.cmb_game_key.setMinimumWidth(140)
-        for g in COMMON_GAME_PRESETS:
-            self.cmb_game_key.addItem(g)
+        self.cmb_game_key.setEditable(False)
+        self.cmb_game_key.setMinimumWidth(200)
+        for app_name in load_all_supported_apps():
+            self.cmb_game_key.addItem(app_name)
+        self.cmb_game_key.currentTextChanged.connect(self._on_target_app_selected)
         game_bar.addWidget(self.cmb_game_key)
 
         self.btn_bind_game = QPushButton(tr("btn_bind_app"))
@@ -846,12 +902,16 @@ class CurvesTabWidget(QWidget):
         root.addWidget(self.sub_tabs, 1)
         self._refresh_profile_combo()
         self._refresh_game_rules_combo()
+        self._sync_target_app_combo()
+        self._update_revert_button_state()
 
     def retranslate_ui(self):
         self.lbl_profile_title.setText(tr("curve_profile_lbl"))
         self.btn_save.setText(tr("btn_save"))
         self.btn_save_as.setText(tr("btn_save_as"))
         self.btn_delete.setText(tr("btn_delete"))
+        self.btn_revert_default.setText(tr("btn_revert_default"))
+        self.btn_revert_default.setToolTip(tr("btn_revert_default_tip"))
         self.btn_reset_all.setText(tr("btn_reset_cur"))
         self.chk_auto_game.setText(tr("chk_auto_app"))
         self.lbl_target_app.setText(tr("lbl_target_app"))
@@ -881,19 +941,76 @@ class CurvesTabWidget(QWidget):
         for gk, pn in sorted(self._game_map.items()):
             self.cmb_game_rules.addItem(f"{gk}  →  {pn}", gk)
 
+    def _sync_target_app_combo(self):
+        """Keep Target App dropdown synchronized with active profile / running app."""
+        target = self._running_app or self._active_profile or DEFAULT_PROFILE_NAME
+        self.cmb_game_key.blockSignals(True)
+        if self.cmb_game_key.findText(target) < 0:
+            self.cmb_game_key.addItem(target)
+        idx = self.cmb_game_key.findText(target)
+        if idx >= 0:
+            self.cmb_game_key.setCurrentIndex(idx)
+        # Lock dropdown as read-only while a running/connected app is detected
+        self.cmb_game_key.setEnabled(not bool(self._running_app))
+        self.cmb_game_key.blockSignals(False)
+
+    def _update_revert_button_state(self):
+        is_app_selected = self._active_profile != DEFAULT_PROFILE_NAME
+        self.btn_revert_default.setEnabled(is_app_selected)
+
+    def _on_target_app_selected(self, app_name: str):
+        if self._running_app or not app_name:
+            return
+        if app_name == DEFAULT_PROFILE_NAME:
+            target_profile = DEFAULT_PROFILE_NAME
+        else:
+            # Find existing linked/matching profile, or initialize one from user's Default
+            target_profile = self._game_map.get(app_name)
+            if not target_profile or target_profile not in self._profiles:
+                if app_name in self._profiles:
+                    target_profile = app_name
+                else:
+                    target_profile = app_name
+                    base = self._profiles.get(DEFAULT_PROFILE_NAME, default_curves_dict())
+                    self._profiles[target_profile] = copy.deepcopy(base)
+                self._game_map[app_name] = target_profile
+                self._refresh_game_rules_combo()
+
+        if target_profile != self._active_profile:
+            self._active_profile = target_profile
+            self.mapper.load_dict(self._profiles[target_profile])
+            self._refresh_profile_combo()
+            self._reload_all_cards()
+            self._update_revert_button_state()
+            self.curves_changed.emit()
+
+    def _on_revert_to_user_default(self):
+        """Override the currently selected app profile with the user's saved Default profile."""
+        if self._active_profile == DEFAULT_PROFILE_NAME:
+            return
+        user_default = self._profiles.get(DEFAULT_PROFILE_NAME)
+        if not user_default:
+            return
+        self._profiles[self._active_profile] = copy.deepcopy(user_default)
+        self.mapper.load_dict(self._profiles[self._active_profile])
+        self._reload_all_cards()
+        self.curves_changed.emit()
+
     def _on_bind_game_profile(self):
         game_key = self.cmb_game_key.currentText().strip()
-        if not game_key:
+        if not game_key or game_key == DEFAULT_PROFILE_NAME:
             return
-        # If no dedicated profile exists yet for this app, create one from current curves
+        # If no dedicated profile exists yet for this app, create one from user's Default
         if game_key not in self._profiles:
-            self._profiles[game_key] = self.mapper.to_dict()
+            base = self._profiles.get(DEFAULT_PROFILE_NAME, self.mapper.to_dict())
+            self._profiles[game_key] = copy.deepcopy(base)
         self._active_profile = game_key
         self._game_map[game_key] = game_key
         self.mapper.load_dict(self._profiles[game_key])
         self._refresh_profile_combo()
         self._refresh_game_rules_combo()
         self._reload_all_cards()
+        self._update_revert_button_state()
         idx = self.cmb_game_rules.findData(game_key)
         if idx >= 0:
             self.cmb_game_rules.setCurrentIndex(idx)
@@ -921,26 +1038,34 @@ class CurvesTabWidget(QWidget):
     def on_game_detected(self, game_name: str) -> Optional[str]:
         """
         Called when the currently running/connected app changes:
-          - If an app is detected: load its saved dedicated curve (or switch to a dedicated
-            app profile initialized from Default so edits auto-save for that app).
-          - If no app is running (game_name == ''): revert cleanly to Default profile.
+          - If an app is detected: select it, lock Target App dropdown as read-only,
+            and load its saved dedicated curve (or copy from user's Default).
+          - If no app is running (game_name == ''): re-enable Target App dropdown,
+            select Default, and revert to the user's saved Default profile.
         """
+        self._running_app = game_name or ""
+
         if not game_name:
             self.lbl_detected_game.setText(tr("app_none"))
+            switched = None
             if self.chk_auto_game.isChecked() and self._active_profile != DEFAULT_PROFILE_NAME:
                 self._active_profile = DEFAULT_PROFILE_NAME
                 self.mapper.load_dict(self._profiles[DEFAULT_PROFILE_NAME])
                 self._refresh_profile_combo()
                 self._reload_all_cards()
                 self.curves_changed.emit()
-                return DEFAULT_PROFILE_NAME
-            return None
+                switched = DEFAULT_PROFILE_NAME
+            self._sync_target_app_combo()
+            self._update_revert_button_state()
+            return switched
 
         self.lbl_detected_game.setText(f"{tr('lbl_target_app')} {game_name}")
         if self.cmb_game_key.findText(game_name) < 0:
             self.cmb_game_key.addItem(game_name)
 
         if not self.chk_auto_game.isChecked():
+            self._sync_target_app_combo()
+            self._update_revert_button_state()
             return None
 
         gn_low = game_name.lower()
@@ -960,8 +1085,7 @@ class CurvesTabWidget(QWidget):
                     target_profile = pname
                     break
 
-        # 2. If this detected app has no dedicated profile yet, create & select one from Default
-        #    so any curve adjustments immediately save as this app's dedicated curve!
+        # 2. If this detected app has no dedicated profile yet, create & select one from user's Default
         if target_profile is None:
             target_profile = game_name
             base = self._profiles.get(DEFAULT_PROFILE_NAME, default_curves_dict())
@@ -969,14 +1093,18 @@ class CurvesTabWidget(QWidget):
             self._game_map[target_profile] = target_profile
             self._refresh_game_rules_combo()
 
+        switched = None
         if target_profile != self._active_profile:
             self._active_profile = target_profile
             self.mapper.load_dict(self._profiles[target_profile])
             self._refresh_profile_combo()
             self._reload_all_cards()
             self.curves_changed.emit()
-            return target_profile
-        return None
+            switched = target_profile
+
+        self._sync_target_app_combo()
+        self._update_revert_button_state()
+        return switched
 
     def _refresh_profile_combo(self):
         self.cmb_profile.blockSignals(True)
@@ -998,6 +1126,9 @@ class CurvesTabWidget(QWidget):
         self._active_profile = name
         self.mapper.load_dict(self._profiles[name])
         self._reload_all_cards()
+        if not self._running_app:
+            self._sync_target_app_combo()
+        self._update_revert_button_state()
         self.curves_changed.emit()
 
     def _on_save_profile(self):
@@ -1019,6 +1150,8 @@ class CurvesTabWidget(QWidget):
             self._game_map[name] = name
         self._refresh_profile_combo()
         self._refresh_game_rules_combo()
+        self._sync_target_app_combo()
+        self._update_revert_button_state()
         self.curves_changed.emit()
 
     def _on_delete_profile(self):
@@ -1033,6 +1166,8 @@ class CurvesTabWidget(QWidget):
         self._refresh_profile_combo()
         self._refresh_game_rules_combo()
         self._reload_all_cards()
+        self._sync_target_app_combo()
+        self._update_revert_button_state()
         self.curves_changed.emit()
 
     def _on_axis_changed(self, key: str, cfg: dict):

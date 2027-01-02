@@ -82,6 +82,8 @@
   "btn_save": "Enregistrer",
   "btn_save_as": "Nouveau profil...",
   "btn_delete": "Supprimer",
+  "btn_revert_default": "Revenir au défaut",
+  "btn_revert_default_tip": "Remplacer la courbe de cette app par votre profil par défaut enregistré",
   "btn_reset_cur": "Réinitialiser courbes",
   "btn_reset": "Réinit.",
   "chk_auto_app": "Détection auto des apps",

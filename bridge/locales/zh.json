@@ -82,6 +82,8 @@
   "btn_save": "保存",
   "btn_save_as": "新建配置...",
   "btn_delete": "删除",
+  "btn_revert_default": "恢复为默认配置",
+  "btn_revert_default_tip": "使用你保存的默认配置覆盖此应用的曲线（非恢复出厂默认值）",
   "btn_reset_cur": "重置当前曲线",
   "btn_reset": "重置",
   "chk_auto_app": "自动识别运行中的应用",

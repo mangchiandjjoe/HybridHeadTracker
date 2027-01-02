@@ -82,6 +82,8 @@
   "btn_save": "Save",
   "btn_save_as": "New Profile...",
   "btn_delete": "Delete",
+  "btn_revert_default": "Revert to Default",
+  "btn_revert_default_tip": "Override this app's curve with your saved Default profile (not factory reset)",
   "btn_reset_cur": "Reset Current Curves",
   "btn_reset": "Reset",
   "chk_auto_app": "Auto-detect Running App",

@@ -82,6 +82,8 @@
   "btn_save": "저장",
   "btn_save_as": "새 앱 프로필...",
   "btn_delete": "삭제",
+  "btn_revert_default": "기본으로 돌아가기",
+  "btn_revert_default_tip": "이 앱의 커브를 사용자가 편집해 둔 기본 프로필로 덮어씁니다 (공장 초기화 아님)",
   "btn_reset_cur": "현재 커브 초기화",
   "btn_reset": "초기화",
   "chk_auto_app": "실행 앱 자동 인식",

@@ -82,6 +82,8 @@
   "btn_save": "Speichern",
   "btn_save_as": "Neues Profil...",
   "btn_delete": "Löschen",
+  "btn_revert_default": "Auf Standard zurück",
+  "btn_revert_default_tip": "Überschreibt die Kurve dieser App mit deinem gespeicherten Standardprofil",
   "btn_reset_cur": "Kurven zurücksetzen",
   "btn_reset": "Reset",
   "chk_auto_app": "Laufende App auto-erkennen",
