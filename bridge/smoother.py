@@ -102,7 +102,7 @@ class AccelaPacer:
                 if self._active:
                     sm = self._smoothing
                     dz_rot = self._deadzone_deg
-                    dz_pos = dz_rot * 0.45  # cm deadzone proportional to deg deadzone
+                    dz_pos = dz_rot * 0.30  # cm deadzone proportional to deg deadzone (2/3 of 0.45)
 
                     # X, Y, Z (cm)
                     for i in range(3):
