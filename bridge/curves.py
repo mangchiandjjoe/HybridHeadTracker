@@ -44,12 +44,12 @@ def default_curves_dict() -> Dict[str, dict]:
         },
         "pitch": {
             "max_in": 45.0,
-            "max_out": 180.0,
+            "max_out": 120.0,
             "neg_max_out": 90.0,   # Pitch Down limited to 90 deg by default
-            "pos_max_out": 180.0,  # Pitch Up up to 180 deg
+            "pos_max_out": 120.0,  # Pitch Up limited to 120 deg (leaning back in a chair)
             "invert": False,
             "enabled": True,
-            "pos_points": [[0.0, 0.0], [2.0, 0.0], [9.0, 10.0], [18.0, 65.0], [28.0, 135.0], [35.0, 180.0]],
+            "pos_points": [[0.0, 0.0], [2.0, 0.0], [9.0, 10.0], [18.0, 48.0], [28.0, 92.0], [35.0, 120.0]],
             "neg_points": [[0.0, 0.0], [2.0, 0.0], [10.0, 10.0], [22.0, 48.0], [36.0, 90.0]],
         },
         "roll": {
